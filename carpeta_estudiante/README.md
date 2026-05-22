@@ -92,6 +92,7 @@ Ejecuta:
 
 ```bash
 npm install
+
 ```
 
 ### Paso 5: copiar librerias a vendor

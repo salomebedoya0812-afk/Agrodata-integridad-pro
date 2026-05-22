@@ -39,11 +39,21 @@ const AgroReports = (() => {
   }
 
   function downloadPdfReport(content, filename = 'reporte_integridad.pdf') {
-    // TODO-ESTUDIANTE-08:
-    // Esta funcion depende de jsPDF. Revisa en consola si window.jspdf existe.
-    // Completa la generacion del PDF usando window.jspdf.jsPDF.
-    alert('Funcion PDF pendiente: completa TODO-ESTUDIANTE-08 en js/reports.js');
+  if (window.jspdf) {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    const lines = content.split('\n');
+    let y = 10;
+    lines.forEach(line => {
+      doc.text(line, 10, y);
+      y += 10;
+    });
+    doc.save(filename);
+  } else {
+    alert('Error: jsPDF no está disponible. Verifica que la librería se cargó desde vendor/jspdf.umd.min.js');
   }
+}
+
 
   return { buildReport, downloadTextReport, downloadPdfReport };
 })();
